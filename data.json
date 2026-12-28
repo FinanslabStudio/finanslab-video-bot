@@ -1,1 +1,12 @@
-
+{
+  "brand": "FİNANSLAB STUDIO",
+  "title": "Haftalık Piyasa Özeti",
+  "subtitle": "28 Aralık 2026 | Kapanış Görünümü",
+  "footer": "@FinansLabStudio",
+  "items": [
+    { "name": "BIST 100", "value": "9.850", "change": "+2.4%" },
+    { "name": "USD / TRY", "value": "35,20", "change": "+0.6%" },
+    { "name": "Gram Altın", "value": "3.040 TL", "change": "+1.8%" },
+    { "name": "2 Yıllık Tahvil", "value": "%39,5", "change": "-0.4%" }
+  ]
+}
