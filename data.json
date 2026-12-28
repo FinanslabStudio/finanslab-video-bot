@@ -1,12 +1,31 @@
 {
   "brand": "FİNANSLAB STUDIO",
-  "title": "Haftalık Piyasa Özeti",
-  "subtitle": "28 Aralık 2026 | Kapanış Görünümü",
-  "footer": "@FinansLabStudio",
-  "items": [
-    { "name": "BIST 100", "value": "9.850", "change": "+2.4%" },
-    { "name": "USD / TRY", "value": "35,20", "change": "+0.6%" },
-    { "name": "Gram Altın", "value": "3.040 TL", "change": "+1.8%" },
-    { "name": "2 Yıllık Tahvil", "value": "%39,5", "change": "-0.4%" }
-  ]
+  "product": "Kripto Kademeli Çıkış Stratejisi Planlayıcı Lite",
+  "tagline": "Çıkış Planını Önceden Oluştur, Getirini Maksimize Et!",
+  "meta": "LONG & SHORT • Maks. 8 Hedef • CSV Dışa Aktarım",
+  "sample": {
+    "side": "LONG",
+    "pair": "BTCUSDT",
+    "entry": "67,000",
+    "size": "0,250 BTC",
+    "fee": "0,10%",
+    "total_income": "$2.875,00 (+%4,28)",
+    "avg_exit": "$74,700,00",
+    "remaining": "0,000 BTC"
+  },
+  "targets": [
+    { "step": "Hedef 1", "price": "72,000", "sell_pct": "30%", "qty": "0,075 BTC" },
+    { "step": "Hedef 2", "price": "75,000", "sell_pct": "30%", "qty": "0,075 BTC" },
+    { "step": "Hedef 3", "price": "78,000", "sell_pct": "40%", "qty": "0,100 BTC" }
+  ],
+  "highlights": [
+    "8 Seviyeye Kadar Kademeli Satış Hedefi",
+    "LONG & SHORT Pozisyon Desteği",
+    "Tahmini Kâr / Zarar Hesaplama",
+    "Planlarını Kaydet ve CSV'ye Aktar",
+    "Tarayıcıda Kolay Kullanım"
+  ],
+  "price_badge": "Sadece 99 TL",
+  "cta": "Shopier'de Satışta",
+  "footer": "@FinansLabStudio • Yatırım tavsiyesi değildir."
 }
