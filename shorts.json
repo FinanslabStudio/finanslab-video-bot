@@ -126,5 +126,6 @@
       "subheadline": "Yorumlarda buluşalım • FinansLab Studio"
     }
   ],
-  "source_note": "Açıklama ve kaynaklar video yayınından önce resmî belgelerle doğrulanmalı. Bu senaryodaki tutarlar editör girdisidir; modelin kaynak doğrulaması yerine geçmez."
+  "source_note": "Açıklama ve kaynaklar video yayınından önce resmî belgelerle doğrulanmalı. Bu senaryodaki tutarlar editör girdisidir; modelin kaynak doğrulaması yerine geçmez.",
+  "render_note": "Test render after ELEVENLABS_API_KEY secret was configured; use included free allowance only."
 }
