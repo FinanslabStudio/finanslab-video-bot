@@ -34,6 +34,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install pillow
 
+      - name: Validate Python and JSON
+        run: |
+          python -m py_compile shorts_video.py
+          python -m json.tool shorts.json > /dev/null
+
       - name: Render narrated Shorts
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
