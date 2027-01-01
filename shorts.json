@@ -1,0 +1,130 @@
+{
+  "brand": "FinansLab Studio",
+  "title": "2027 Zamları Açıklandı! Cebimizden Ne Kadar Çıkacak?",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "target_duration_seconds": 58
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "EIuJfd0NUv7GNv06zwJi",
+    "model_id": "eleven_multilingual_v2",
+    "language": "tr",
+    "style": "professional, trustworthy Turkish male narrator, Istanbul accent, energetic but clear"
+  },
+  "visual_style": "mixed",
+  "theme": {
+    "background": "#071426",
+    "navy": "#101D36",
+    "white": "#FFFFFF",
+    "yellow": "#F5C542",
+    "red": "#E55353",
+    "green": "#39B980"
+  },
+  "music": {
+    "enabled": true,
+    "file": "assets/music.mp3",
+    "volume": 0.12
+  },
+  "captions": {
+    "enabled": true,
+    "burn_in": true,
+    "max_words_per_line": 5,
+    "highlight_color": "#F5C542"
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "type": "hook",
+      "narration": "2027'ye zamlarla girdik! Yeni yılda cebimizden çıkacak bazı tutarlar gerçekten dikkat çekiyor.",
+      "visual_query": "Cinematic realistic close-up Turkish lira banknotes, calculator and rising price tags, dark navy financial newsroom, vertical 9:16",
+      "headline": "2027 ZAMLARI!",
+      "subheadline": "Cebimizden ne kadar çıkacak?"
+    },
+    {
+      "start": 5,
+      "end": 13,
+      "type": "fee",
+      "narration": "Yurt dışı çıkış harcı bin beş yüz doksan lira. Bir yıllık pasaport harcı ise beş bin iki yüz kırk dört lira seksen kuruş.",
+      "visual_query": "Realistic Turkish passport beside airport departure board, traveler walking through terminal, cinematic vertical documentary shot",
+      "headline": "YURT DIŞI ÇIKIŞ",
+      "metrics": [
+        {
+          "label": "Çıkış harcı",
+          "value": "1.590 TL"
+        },
+        {
+          "label": "1 yıllık pasaport harcı",
+          "value": "5.244,80 TL"
+        }
+      ]
+    },
+    {
+      "start": 13,
+      "end": 22,
+      "type": "fee",
+      "narration": "Yurt dışından telefon getirenler için IMEI kayıt harcı tam altmış dokuz bin üç yüz elli sekiz liraya çıktı.",
+      "visual_query": "Premium smartphone on desk with subtle technology circuit graphics and Turkish lira notes, cinematic vertical shot",
+      "headline": "TELEFON KAYIT ÜCRETİ",
+      "metrics": [
+        {
+          "label": "IMEI kayıt harcı",
+          "value": "69.358 TL"
+        }
+      ]
+    },
+    {
+      "start": 22,
+      "end": 31,
+      "type": "fee",
+      "narration": "Üç yıldan uzun süreli pasaport harcı on yedi bin yüz kırk iki lira elli kuruş. B sınıfı ehliyet harcı ise sekiz bin altı yüz otuz dört lira kırk kuruş.",
+      "visual_query": "Turkish passport and driving licence on dark navy desk, subtle yellow lighting, cinematic close-up vertical",
+      "headline": "PASAPORT & EHLİYET",
+      "metrics": [
+        {
+          "label": "3 yıldan uzun pasaport harcı",
+          "value": "17.142,50 TL"
+        },
+        {
+          "label": "B sınıfı ehliyet harcı",
+          "value": "8.634,40 TL"
+        }
+      ]
+    },
+    {
+      "start": 31,
+      "end": 42,
+      "type": "context",
+      "narration": "2027 yılı yeniden değerleme oranı yüzde yirmi yedi virgül seksen üç. Ancak her ürün ve hizmet aynı oranda zamlanmadı.",
+      "visual_query": "Animated financial data visualization, rising bar chart and percentage numbers, modern professional Turkish economic newsroom, vertical 9:16",
+      "headline": "YENİDEN DEĞERLEME",
+      "metrics": [
+        {
+          "label": "2027 oranı",
+          "value": "%27,83"
+        }
+      ]
+    },
+    {
+      "start": 42,
+      "end": 52,
+      "type": "analysis",
+      "narration": "Bu nedenle bütçemizi etkileyen her kalemi ayrı değerlendirmek gerekiyor. Özellikle seyahat, araç ve günlük yaşam giderlerini takip etmek önemli.",
+      "visual_query": "Fast cinematic montage of car highway toll, supermarket checkout, utility bills and family budgeting, vertical format",
+      "headline": "BÜTÇENİZİ PLANLAYIN"
+    },
+    {
+      "start": 52,
+      "end": 58,
+      "type": "cta",
+      "narration": "Sizce 2027'de cebimizi en çok hangi gider zorlayacak? Yorumlarda buluşalım. FinansLab Studio. Ekonomiyi birlikte anlamaya devam ediyoruz.",
+      "visual_query": "Elegant dark navy financial studio outro with abstract yellow line chart and clean empty center for logo, vertical 9:16",
+      "headline": "SİZCE EN ÇOK NE ZORLAYACAK?",
+      "subheadline": "Yorumlarda buluşalım • FinansLab Studio"
+    }
+  ],
+  "source_note": "Açıklama ve kaynaklar video yayınından önce resmî belgelerle doğrulanmalı. Bu senaryodaki tutarlar editör girdisidir; modelin kaynak doğrulaması yerine geçmez."
+}
