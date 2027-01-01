@@ -7,19 +7,18 @@ import math
 import os
 import re
 import subprocess
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 SCENE_ASSETS = ASSETS / "scenes"
 FRAMES = ROOT / "shorts_frames"
 OUTPUT = ROOT / "finanslab_shorts.mp4"
-VOICE_FILE = ROOT / "shorts_voice.mp3"
+VOICE_FILE = ROOT / "shorts_voice.wav"
 W, H = 1080, 1920
 RENDER_FPS = 15
 OUTPUT_FPS = 30
@@ -141,55 +140,31 @@ def prepare_scene_images(scenes):
 
 
 def create_voice(data):
-    api_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError(
-            "ELEVENLABS_API_KEY bulunamadı. GitHub repository Settings > Secrets and variables > Actions bölümüne "
-            "ELEVENLABS_API_KEY secret'ını ekleyin."
-        )
-
+    """Generate Turkish narration locally with the Apache-2.0 yazgi-tts model."""
     voice = data.get("voice", {})
-    voice_id = voice.get("voice_id", "").strip()
-    if not voice_id:
-        raise RuntimeError("shorts.json içindeki voice.voice_id alanı boş.")
+    voice_id = voice.get("voice_id", "male-01").strip() or "male-01"
+    narration = " ".join(
+        scene.get("narration", "").strip() for scene in data["scenes"]
+    ).strip()
+    if not narration:
+        raise RuntimeError("Seslendirilecek metin bulunamadı.")
 
-    narration = " ".join(scene.get("narration", "").strip() for scene in data["scenes"]).strip()
-    model_id = voice.get("model_id", "eleven_multilingual_v2")
-    url = (
-        f"https://api.elevenlabs.io/v1/text-to-speech/{urllib.parse.quote(voice_id)}"
-        "?output_format=mp3_44100_128"
-    )
-    body = json.dumps({
-        "text": narration,
-        "model_id": model_id,
-        "voice_settings": {
-            "stability": 0.48,
-            "similarity_boost": 0.82,
-            "style": 0.18,
-            "use_speaker_boost": True,
-        },
-    }).encode("utf-8")
-    request = urllib.request.Request(
-        url,
-        data=body,
-        headers={
-            "xi-api-key": api_key,
-            "Content-Type": "application/json",
-            "Accept": "audio/mpeg",
-            "User-Agent": "FinansLabStudio-Shorts/1.0",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=180) as response:
-            VOICE_FILE.write_bytes(response.read())
-    except urllib.error.HTTPError as exc:
-        details = exc.read().decode("utf-8", errors="replace")[:1200]
-        raise RuntimeError(f"ElevenLabs seslendirme hatası HTTP {exc.code}: {details}") from exc
-    if not VOICE_FILE.exists() or VOICE_FILE.stat().st_size < 1000:
-        raise RuntimeError("ElevenLabs geçerli bir ses dosyası döndürmedi.")
+    command = [
+        os.getenv("PYTHON", "python"),
+        "-m",
+        "yazgi_tts",
+        narration,
+        "-o",
+        str(VOICE_FILE),
+        "--voice",
+        voice_id,
+    ]
+    print(f"Yerel Türkçe AI sesi hazırlanıyor: {voice_id}")
+    subprocess.run(command, cwd=ROOT, check=True, timeout=900)
+
+    if not VOICE_FILE.exists() or VOICE_FILE.stat().st_size < 10_000:
+        raise RuntimeError("Yazgı TTS geçerli bir WAV dosyası üretmedi.")
     print(f"AI seslendirme hazır: {VOICE_FILE.stat().st_size:,} bayt")
-
 
 def probe_duration(path):
     result = subprocess.run(
