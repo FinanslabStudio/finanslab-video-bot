@@ -8,11 +8,11 @@
     "target_duration_seconds": 58
   },
   "voice": {
-    "provider": "elevenlabs",
-    "voice_id": "EIuJfd0NUv7GNv06zwJi",
-    "model_id": "eleven_multilingual_v2",
+    "provider": "yazgi-tts",
+    "model": "yazgi-tts-1",
+    "voice_id": "male-01",
     "language": "tr",
-    "style": "professional, trustworthy Turkish male narrator, Istanbul accent, energetic but clear"
+    "style": "deep, warm, professional Turkish male narrator"
   },
   "visual_style": "mixed",
   "theme": {
@@ -127,5 +127,10 @@
     }
   ],
   "source_note": "Açıklama ve kaynaklar video yayınından önce resmî belgelerle doğrulanmalı. Bu senaryodaki tutarlar editör girdisidir; modelin kaynak doğrulaması yerine geçmez.",
-  "render_note": "Test render after ELEVENLABS_API_KEY secret was configured; use included free allowance only."
+  "render_note": "Test render after ELEVENLABS_API_KEY secret was configured; use included free allowance only.",
+  "credits": {
+    "tts": "yazgi-tts-1 by erkamk, Apache-2.0 (code and weights)",
+    "training_data_attribution": "Alania Turkish Synthetic Speech by PatientDesk AI (CC BY 4.0); YODAS2, Common Voice, MediaSpeech and FLEURS contributions as specified by the model card.",
+    "attribution_url": "https://huggingface.co/erkamk/yazgi-tts-1"
+  }
 }
