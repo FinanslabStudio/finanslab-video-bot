@@ -1,0 +1,49 @@
+name: Render FinansLab Shorts
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - feature/shorts-video-engine
+    paths:
+      - 'shorts.json'
+      - 'shorts_video.py'
+      - '.github/workflows/render-shorts.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render-shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install pillow
+
+      - name: Render narrated Shorts
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python shorts_video.py --input shorts.json
+
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: finanslab-shorts
+          path: finanslab_shorts.mp4
+          if-no-files-found: error
+          retention-days: 14
